@@ -12,7 +12,7 @@ cambia aquí: la reforma se carga después en leyes-gt con el importador y pasa 
 
 | Fuente | Qué da | Estado |
 |---|---|---|
-| Diario de Centro América · publicaciones legales (`legal.dca.gob.gt`) | La publicación oficial: decretos del Congreso, acuerdos gubernativos | Lectura genérica de la portada; afinar cuando se pruebe desde Actions |
+| Diario de Centro América · edición legal del día (`legal.dca.gob.gt`) | La publicación oficial: el PDF del día con decretos del Congreso y acuerdos gubernativos, ministeriales y del Directorio de la SAT | Funciona. El PDF (`/Content/PDF/DocumentoDelDiaPdf.pdf`, unos 45 MB) solo se entrega con el Referer del sitio; se lee con `pdftotext` y se divide por encabezado ("DECRETO NÚMERO 33-2026"). Solo muestra la edición de hoy: si un día falla, las noticias sirven de respaldo |
 | Congreso · decretos aprobados (`congreso.gob.gt`) | Índice de decretos con su PDF | Su cortafuegos (Incapsula) suele rechazar descargas automáticas: queda "bloqueado" sin detener lo demás |
 | Diario de Centro América · noticias (`dca.gob.gt/wp-json`) | Noticias de decretos aprobados, vetados y publicados | Funciona; no es la publicación oficial, solo la señal |
 
@@ -50,7 +50,8 @@ node monitor/revisar.mjs                 # una revisión real (escribe estado, i
 node monitor/validar.mjs                 # valida novedades/*.json como la app
 ```
 
-Sin dependencias: solo Node 22.
+Sin dependencias de npm: Node 22 y `pdftotext` (paquete `poppler-utils`, el flujo lo instala).
+Detrás de un proxy, Node necesita `NODE_USE_ENV_PROXY=1` para usar `HTTPS_PROXY`.
 
 ## Ajustes de GitHub que necesita
 

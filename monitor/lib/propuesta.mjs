@@ -30,7 +30,8 @@ export function analizar(senales, estado, hoy) {
   for (const s of nuevas) {
     const texto = `${s.titulo}. ${s.texto ?? ''}`;
     const citados = extraerDecretos(texto);
-    const recientes = citados.filter((d) => !d.gubernativo && d.anio >= desde);
+    // Una sección de la edición oficial trae su propio decreto: los demás que cite son referencias.
+    const recientes = citados.filter((d) => !d.gubernativo && d.anio >= desde && (!s.decreto || d.clave === s.decreto));
     const antiguos = citados.filter((d) => !d.gubernativo && d.anio < desde).map((d) => d.clave);
     // Un decreto reciente que habla de reformas apunta a las leyes antiguas citadas en el mismo texto.
     const reforma = hablaDeReforma(texto);
@@ -45,7 +46,7 @@ export function analizar(senales, estado, hoy) {
       decretos.set(d.clave, actual);
     }
     const ejecutivo = [
-      ...extraerAcuerdos(texto).map((a) => ({ ...a, nombre: `Acuerdo ${a.tipo[0].toUpperCase()}${a.tipo.slice(1)} ${a.clave}` })),
+      ...extraerAcuerdos(texto).map((a) => ({ ...a, nombre: `Acuerdo ${a.tipo.replace(/^\w/, (c) => c.toUpperCase()).replace('De directorio', 'de Directorio')} ${a.clave}` })),
       ...citados.filter((d) => d.gubernativo).map((d) => ({ tipo: 'decreto gubernativo', clave: d.clave, anio: d.anio, nombre: `Decreto Gubernativo ${d.clave}` })),
     ];
     for (const a of ejecutivo) {

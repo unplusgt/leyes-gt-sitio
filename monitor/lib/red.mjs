@@ -2,14 +2,15 @@
 
 export const AGENTE = 'LeyesGT-monitor/1.0 (+https://github.com/unplusgt/leyes-gt-sitio)';
 
-export async function descargar(url, { milisegundos = 30_000, json = false } = {}) {
+export async function descargar(url, { milisegundos = 30_000, json = false, binario = false, referer } = {}) {
   const control = new AbortController();
   const reloj = setTimeout(() => control.abort(), milisegundos);
   try {
     const r = await fetch(url, {
       signal: control.signal,
-      headers: { 'User-Agent': AGENTE, Accept: json ? 'application/json' : 'text/html,*/*', 'Accept-Language': 'es' },
+      headers: { 'User-Agent': AGENTE, Accept: json ? 'application/json' : 'text/html,*/*', 'Accept-Language': 'es', ...(referer ? { Referer: referer } : {}) },
     });
+    if (binario && r.ok) return Buffer.from(await r.arrayBuffer());
     const cuerpo = await r.text();
     if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status} en ${url}`), { estado: r.status, cuerpo });
     return json ? JSON.parse(cuerpo) : cuerpo;

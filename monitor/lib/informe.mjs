@@ -1,6 +1,6 @@
 // Texto del informe de cada revisión (también es el cuerpo del PR que abre el monitor).
 
-const NOMBRES = { 'dca-legal': 'Diario de Centro América · publicaciones legales', congreso: 'Congreso · decretos aprobados', 'dca-noticias': 'Diario de Centro América · noticias' };
+const NOMBRES = { 'dca-legal': 'Diario de Centro América · edición legal del día', congreso: 'Congreso · decretos aprobados', 'dca-noticias': 'Diario de Centro América · noticias' };
 const ICONO = { ok: '✅', bloqueado: '⛔', error: '⚠️' };
 
 const enlace = (s) => `[${s.titulo.replace(/[[\]]/g, '')}](${s.enlace}) (${NOMBRES[s.fuente] ?? s.fuente}, ${s.fecha})`;

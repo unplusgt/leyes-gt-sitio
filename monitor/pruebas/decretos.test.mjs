@@ -27,12 +27,13 @@ test('no confunde fechas ni números largos con decretos', () => {
 });
 
 test('reconoce acuerdos gubernativos y ministeriales', () => {
-  const t = 'Acuerdo Gubernativo número 243-2026 y Acuerdo Ministerial Número 4051-2026';
+  const t = 'Acuerdo Gubernativo número 243-2026, Acuerdo Ministerial Número 4051-2026 y ACUERDO DE DIRECTORIO NÚMERO 26-2026';
   assert.deepEqual(
     extraerAcuerdos(t).map((a) => [a.tipo, a.clave]),
     [
       ['gubernativo', '243-2026'],
       ['ministerial', '4051-2026'],
+      ['de directorio', '26-2026'],
     ],
   );
 });

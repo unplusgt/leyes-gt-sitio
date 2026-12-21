@@ -9,9 +9,10 @@ const RE_DECRETO = new RegExp(
   'giu',
 );
 
-// "Acuerdo Gubernativo número 243-2026", "Acuerdo Ministerial 4051-2026", "Acuerdo Legislativo 5-2026".
+// "Acuerdo Gubernativo número 243-2026", "Acuerdo Ministerial 4051-2026", "Acuerdo Legislativo 5-2026",
+// "Acuerdo de Directorio número 26-2026" (SAT).
 const RE_ACUERDO = new RegExp(
-  String.raw`\bacuerdo\s+(gubernativo|ministerial|legislativo)\s+${NUMERO}(\d{1,5})\s*[-–]\s*(\d{4}|\d{2})(?!\d)`,
+  String.raw`\bacuerdo\s+(gubernativo|ministerial|legislativo|de\s+directorio)\s+${NUMERO}(\d{1,5})\s*[-–]\s*(\d{4}|\d{2})(?!\d)`,
   'giu',
 );
 
@@ -44,7 +45,7 @@ export function extraerDecretos(texto) {
 export function extraerAcuerdos(texto) {
   const vistos = new Map();
   for (const m of texto.matchAll(RE_ACUERDO)) {
-    const tipo = m[1].toLowerCase();
+    const tipo = m[1].toLowerCase().replace(/\s+/g, ' ');
     const clave = `${Number(m[2])}-${m[3]}`;
     const llave = `${tipo}:${clave}`;
     if (!vistos.has(llave)) vistos.set(llave, { tipo, clave, anio: anioCompleto(m[3]) });
