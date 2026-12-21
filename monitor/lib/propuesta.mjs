@@ -1,0 +1,124 @@
+// Convierte señales (noticias, índices oficiales) en una propuesta de novedades para revisión humana.
+// Lógica pura: recibe datos y devuelve datos.
+
+import { extraerAcuerdos, extraerDecretos, hablaDeReforma, normaIdDeDecreto } from './decretos.mjs';
+
+export const MAX_VISTAS = 3000;
+/** Marca obligatoria en lo que escribe el monitor: la validación rechaza el archivo mientras exista. */
+export const MARCA_BORRADOR = 'BORRADOR';
+
+export const ESTADO_INICIAL = { version: 1, revisado: null, vistas: [], decretos: [], acuerdos: [], fuentes: {} };
+
+/** Prioridad de las fuentes: la publicación oficial manda sobre la noticia. */
+const PRIORIDAD = { 'dca-legal': 0, congreso: 1, 'dca-noticias': 2 };
+const porPrioridad = (a, b) => (PRIORIDAD[a.fuente] ?? 9) - (PRIORIDAD[b.fuente] ?? 9) || a.fecha.localeCompare(b.fecha);
+
+/**
+ * Analiza las señales que el estado no ha visto.
+ * - `decretos`: decretos del Congreso recientes (este año o el anterior) que aún no se propusieron.
+ * - `acuerdos`: acuerdos y decretos gubernativos recientes, solo para el informe.
+ */
+export function analizar(senales, estado, hoy) {
+  const vistas = new Set(estado.vistas);
+  const yaDecretos = new Set(estado.decretos);
+  const yaAcuerdos = new Set(estado.acuerdos);
+  const desde = hoy.getUTCFullYear() - 1;
+  const nuevas = senales.filter((s) => !vistas.has(s.id));
+
+  const decretos = new Map();
+  const acuerdos = new Map();
+  for (const s of nuevas) {
+    const texto = `${s.titulo}. ${s.texto ?? ''}`;
+    const citados = extraerDecretos(texto);
+    const recientes = citados.filter((d) => !d.gubernativo && d.anio >= desde);
+    const antiguos = citados.filter((d) => !d.gubernativo && d.anio < desde).map((d) => d.clave);
+    // Un decreto reciente que habla de reformas apunta a las leyes antiguas citadas en el mismo texto.
+    const reforma = hablaDeReforma(texto);
+    for (const d of recientes) {
+      if (yaDecretos.has(d.clave)) continue;
+      const actual = decretos.get(d.clave) ?? { clave: d.clave, anio: d.anio, evidencias: [], reformaA: new Set(), reforma: false };
+      actual.evidencias.push(s);
+      if (reforma) {
+        actual.reforma = true;
+        antiguos.forEach((a) => actual.reformaA.add(a));
+      }
+      decretos.set(d.clave, actual);
+    }
+    const ejecutivo = [
+      ...extraerAcuerdos(texto).map((a) => ({ ...a, nombre: `Acuerdo ${a.tipo[0].toUpperCase()}${a.tipo.slice(1)} ${a.clave}` })),
+      ...citados.filter((d) => d.gubernativo).map((d) => ({ tipo: 'decreto gubernativo', clave: d.clave, anio: d.anio, nombre: `Decreto Gubernativo ${d.clave}` })),
+    ];
+    for (const a of ejecutivo) {
+      const llave = `${a.tipo}:${a.clave}`;
+      if (a.anio < desde || yaAcuerdos.has(llave)) continue;
+      const actual = acuerdos.get(llave) ?? { llave, nombre: a.nombre, evidencias: [] };
+      actual.evidencias.push(s);
+      acuerdos.set(llave, actual);
+    }
+  }
+  const lista = [...decretos.values()].map((d) => ({ ...d, reformaA: [...d.reformaA].sort(), evidencias: d.evidencias.sort(porPrioridad) }));
+  return {
+    nuevas,
+    decretos: lista.sort((a, b) => a.anio - b.anio || parseInt(a.clave) - parseInt(b.clave)),
+    acuerdos: [...acuerdos.values()].map((a) => ({ ...a, evidencias: a.evidencias.sort(porPrioridad) })),
+  };
+}
+
+/**
+ * Entradas para novedades/gt.json (formato de docs/novedades.md de la app).
+ * Llevan la marca BORRADOR en el tipo, el título y el detalle: una persona debe confirmarlas en la
+ * fuente oficial y redactarlas antes de fusionar. Mientras el tipo sea "BORRADOR (…)", la app las
+ * ignora aunque lleguen a publicarse por error.
+ */
+export function entradasDe(decreto) {
+  const [principal] = decreto.evidencias;
+  const fecha = principal.fecha;
+  const fuente = principal.enlace?.startsWith('https://') ? principal.enlace : undefined;
+  const detalle = `${MARCA_BORRADOR}: detectado en "${principal.titulo.slice(0, 200)}". Confirmar en el Diario de Centro América y escribir qué cambia.`;
+  const entrada = (normaId, id, tipo, titulo) => ({
+    id,
+    normaId,
+    fecha,
+    // Un tipo que la app no reconoce: si el PR se fusionara sin revisar, la app descarta la entrada.
+    tipo: `${MARCA_BORRADOR} (${tipo})`,
+    titulo,
+    detalle,
+    decreto: `Decreto ${decreto.clave}`,
+    ...(fuente ? { fuente } : {}),
+  });
+  if (decreto.reforma && decreto.reformaA.length > 0) {
+    return decreto.reformaA.map((afectada) =>
+      entrada(
+        normaIdDeDecreto(afectada),
+        `${fecha}-${normaIdDeDecreto(afectada)}-reforma-${decreto.clave}`,
+        'reforma',
+        `${MARCA_BORRADOR}: Decreto ${decreto.clave} reforma el Decreto ${afectada}`,
+      ),
+    );
+  }
+  const propia = normaIdDeDecreto(decreto.clave);
+  return [entrada(propia, `${fecha}-${propia}`, decreto.reforma ? 'reforma' : 'nueva', `${MARCA_BORRADOR}: Decreto ${decreto.clave} del Congreso`)];
+}
+
+/** Agrega las entradas al inicio del archivo de novedades, sin repetir ids. */
+export function combinarArchivo(archivo, entradas, hoyISO) {
+  const actual = archivo ?? { version: 1, pais: 'gt', actualizado: hoyISO, novedades: [] };
+  const ids = new Set(actual.novedades.map((n) => n.id));
+  const nuevas = entradas.filter((e) => !ids.has(e.id));
+  if (nuevas.length === 0) return { archivo: actual, agregadas: 0 };
+  return { archivo: { ...actual, actualizado: hoyISO, novedades: [...nuevas, ...actual.novedades] }, agregadas: nuevas.length };
+}
+
+/** Estado después de una revisión: recuerda lo visto y lo ya propuesto. */
+export function estadoDespues(estado, analisis, fuentes, ahora) {
+  const recortar = (xs) => [...new Set(xs)].slice(-MAX_VISTAS);
+  return {
+    ...ESTADO_INICIAL,
+    ...estado,
+    revisado: ahora.toISOString(),
+    vistas: recortar([...estado.vistas, ...analisis.nuevas.map((s) => s.id)]),
+    decretos: recortar([...estado.decretos, ...analisis.decretos.map((d) => d.clave)]),
+    acuerdos: recortar([...estado.acuerdos, ...analisis.acuerdos.map((a) => a.llave)]),
+    fuentes,
+  };
+}

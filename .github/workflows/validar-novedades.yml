@@ -1,0 +1,29 @@
+# Valida novedades/*.json con las reglas de la app y rechaza los borradores del monitor sin revisar.
+# Nota: GitHub no lanza este flujo en los PR que abre el propio monitor hasta que alguien les
+# agrega un commit (al editar los borradores); en main sí corre después de cada fusión.
+name: Validar novedades
+
+on:
+  pull_request:
+    paths: ['novedades/**', 'monitor/**', '.github/workflows/**']
+  push:
+    branches: [main]
+    paths: ['novedades/**', 'monitor/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas del monitor
+        run: node --test monitor/pruebas/*.test.mjs
+      - name: Validar novedades
+        run: node monitor/validar.mjs

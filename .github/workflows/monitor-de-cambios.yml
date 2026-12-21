@@ -1,0 +1,97 @@
+# Monitor diario de cambios en las leyes (ver monitor/README.md).
+# Revisa el Diario de Centro América y el Congreso; si encuentra decretos nuevos abre un PR con
+# borradores en novedades/gt.json para que una persona los confirme. Nunca cambia el texto de una ley.
+name: Monitor de cambios en las leyes
+
+on:
+  schedule:
+    - cron: '0 13 * * *' # 7:00 en Guatemala, todos los días
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: monitor-de-cambios
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pruebas del monitor
+        run: node --test monitor/pruebas/*.test.mjs
+
+      - name: Revisar las fuentes
+        id: revisar
+        run: node monitor/revisar.mjs
+
+      - name: Guardar el estado y abrir el PR de novedades
+        if: always() && steps.revisar.outcome != 'cancelled'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BORRADORES: ${{ steps.revisar.outputs.borradores }}
+          FECHA: ${{ steps.revisar.outputs.fecha }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          # Los borradores viajan en su propia rama; main solo recibe lo visto y el informe.
+          if [ "${BORRADORES:-0}" -gt 0 ]; then
+            cp novedades/gt.json "$RUNNER_TEMP/gt.json"
+            git checkout -- novedades/gt.json 2>/dev/null || rm -f novedades/gt.json
+          fi
+
+          git add monitor/estado.json monitor/informe.md
+          if ! git diff --cached --quiet; then
+            git commit -q -m "chore(monitor): revisión del ${FECHA:-día}"
+            git push -q origin HEAD:main
+          fi
+
+          if [ "${BORRADORES:-0}" -gt 0 ]; then
+            # Si ya hay un PR del monitor abierto, se suman ahí (sin tocar lo que ya se editó).
+            ABIERTO=$(gh pr list --state open --base main --json headRefName,url \
+              --jq '[.[] | select(.headRefName | startswith("monitor/novedades-"))][0] // empty | "\(.headRefName) \(.url)"')
+            if [ -n "$ABIERTO" ]; then
+              RAMA=${ABIERTO%% *}; URL=${ABIERTO#* }
+              git fetch -q origin "$RAMA"
+              git switch -q -c "$RAMA" FETCH_HEAD
+              N=$(node monitor/agregar.mjs novedades/gt.json "$RUNNER_TEMP/entradas.json")
+              if [ "$N" -gt 0 ]; then
+                git add novedades/gt.json
+                git commit -q -m "feat(novedades): ${N} borrador(es) más del monitor (${FECHA})"
+                git push -q origin "$RAMA"
+                gh pr comment "$URL" --body-file monitor/informe.md
+              fi
+              echo "Actualizado: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+
+            RAMA="monitor/novedades-${FECHA}-${GITHUB_RUN_ID}"
+            git switch -q -c "$RAMA"
+            mkdir -p novedades
+            cp "$RUNNER_TEMP/gt.json" novedades/gt.json
+            git add novedades/gt.json
+            git commit -q -m "feat(novedades): ${BORRADORES} borrador(es) del monitor por revisar"
+            git push -q origin "$RAMA"
+            TITULO="Novedades por revisar: ${BORRADORES} borrador(es) del ${FECHA}"
+            if ! URL=$(gh pr create --base main --head "$RAMA" --title "$TITULO" --body-file monitor/informe.md --assignee "$GITHUB_REPOSITORY_OWNER"); then
+              # Si el repositorio no permite que Actions abra PR, se avisa con un issue.
+              printf '%s\n\nRama con los borradores: `%s` (abre el PR desde ahí).\n\nPara que el monitor abra el PR solo: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".\n' \
+                "$(cat monitor/informe.md)" "$RAMA" > "$RUNNER_TEMP/issue.md"
+              URL=$(gh issue create --title "$TITULO" --body-file "$RUNNER_TEMP/issue.md" --assignee "$GITHUB_REPOSITORY_OWNER")
+            fi
+            echo "Abierto: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
