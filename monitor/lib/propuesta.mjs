@@ -7,7 +7,11 @@ export const MAX_VISTAS = 3000;
 /** Marca obligatoria en lo que escribe el monitor: la validación rechaza el archivo mientras exista. */
 export const MARCA_BORRADOR = 'BORRADOR';
 
-export const ESTADO_INICIAL = { version: 1, revisado: null, vistas: [], decretos: [], acuerdos: [], fuentes: {} };
+/**
+ * `pendientes`: borradores generados que todavía no llegan a un PR. Es la cola duradera: se guarda
+ * en main junto con lo visto y solo se vacía cuando la entrega se confirma (monitor/confirmar.mjs).
+ */
+export const ESTADO_INICIAL = { version: 1, revisado: null, vistas: [], decretos: [], acuerdos: [], pendientes: [], fuentes: {} };
 
 /** Prioridad de las fuentes: la publicación oficial manda sobre la noticia. */
 const PRIORIDAD = { 'dca-legal': 0, congreso: 1, 'dca-noticias': 2 };
@@ -110,8 +114,8 @@ export function combinarArchivo(archivo, entradas, hoyISO) {
   return { archivo: { ...actual, actualizado: hoyISO, novedades: [...nuevas, ...actual.novedades] }, agregadas: nuevas.length };
 }
 
-/** Estado después de una revisión: recuerda lo visto y lo ya propuesto. */
-export function estadoDespues(estado, analisis, fuentes, ahora) {
+/** Estado después de una revisión: recuerda lo visto y lo ya propuesto, y encola los borradores. */
+export function estadoDespues(estado, analisis, fuentes, ahora, entradas = analisis.decretos.flatMap(entradasDe)) {
   const recortar = (xs) => [...new Set(xs)].slice(-MAX_VISTAS);
   return {
     ...ESTADO_INICIAL,
@@ -120,6 +124,23 @@ export function estadoDespues(estado, analisis, fuentes, ahora) {
     vistas: recortar([...estado.vistas, ...analisis.nuevas.map((s) => s.id)]),
     decretos: recortar([...estado.decretos, ...analisis.decretos.map((d) => d.clave)]),
     acuerdos: recortar([...estado.acuerdos, ...analisis.acuerdos.map((a) => a.llave)]),
+    pendientes: encolar(estado.pendientes ?? [], entradas),
     fuentes,
   };
+}
+
+/** Suma entradas a la cola sin repetir ids (la primera versión encolada se conserva). */
+export function encolar(pendientes, entradas) {
+  const ids = new Set(pendientes.map((e) => e.id));
+  return [...pendientes, ...entradas.filter((e) => !ids.has(e.id) && ids.add(e.id))];
+}
+
+/**
+ * Quita de la cola lo que ya está en el archivo entregado (la rama del PR o main). Idempotente: si
+ * la confirmación falla, la siguiente ejecución vuelve a entregar sin duplicar, porque
+ * combinarArchivo omite los ids que el archivo ya tiene y no toca las entradas editadas.
+ */
+export function confirmarEntrega(estado, archivoEntregado) {
+  const entregados = new Set((archivoEntregado?.novedades ?? []).map((n) => n.id));
+  return { ...estado, pendientes: (estado.pendientes ?? []).filter((e) => !entregados.has(e.id)) };
 }

@@ -21,15 +21,19 @@ cambia aquí: la reforma se carga después en leyes-gt con el importador y pasa 
 1. `monitor/revisar.mjs` consulta las fuentes y busca citas como "Decreto 33-2026",
    "Decreto Número 132-96", "Acuerdo Gubernativo 243-2026".
 2. Ignora lo ya visto (`monitor/estado.json`, que el flujo guarda en `main`).
-3. Por cada decreto del Congreso de este año o el anterior que no se había propuesto, agrega un
-   borrador al inicio de `novedades/gt.json`:
+3. Por cada decreto del Congreso de este año o el anterior que no se había propuesto, prepara un
+   borrador de novedad y lo pone en la cola `pendientes` de `monitor/estado.json`:
    - Si el texto habla de reformas y cita una ley antigua (p. ej. Decreto 132-96), propone una
      `reforma` para esa ley (`normaId: gt-decreto-132-96`).
    - Si no, propone una `nueva` con el id del propio decreto.
    - `tipo`, `titulo` y `detalle` llevan la marca **BORRADOR**: con ese tipo la app ignora la
      entrada aunque se publicara por error, y la validación la rechaza.
-4. El flujo abre un PR con los borradores y el informe (o los suma al PR del monitor que siga
-   abierto). Si GitHub no deja que Actions abra PR, abre un issue con el enlace a la rama.
+4. `monitor/entregar.sh` guarda primero el estado (con la cola) en `main`; después suma los
+   pendientes a `novedades/gt.json` en la rama del PR del monitor que siga abierto, o en una rama
+   y un PR nuevos (o un issue si GitHub no deja que Actions abra PR), y solo entonces los quita de
+   la cola. Si la entrega falla a medias, los pendientes siguen en `main` y la siguiente ejecución
+   los reintenta: los ids que la rama ya tiene se omiten, así que no se duplican ni se pisan las
+   entradas que una persona ya editó. Por eso **no hay que cambiar el `id`** de un borrador.
 5. Los acuerdos y decretos del Ejecutivo solo aparecen en el informe (`monitor/informe.md`).
 
 ## Revisar un PR del monitor
@@ -45,8 +49,8 @@ cambia aquí: la reforma se carga después en leyes-gt con el importador y pasa 
 ## Comandos
 
 ```bash
-node --test monitor/pruebas/*.test.mjs   # pruebas (sin red)
-node monitor/revisar.mjs                 # una revisión real (escribe estado, informe y novedades)
+node --test monitor/pruebas/*.test.mjs   # pruebas (sin red; la de entrega usa git y bash)
+node monitor/revisar.mjs                 # una revisión real (escribe estado e informe)
 node monitor/validar.mjs                 # valida novedades/*.json como la app
 ```
 
