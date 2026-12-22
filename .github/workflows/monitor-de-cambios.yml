@@ -1,0 +1,48 @@
+# Monitor diario de cambios en las leyes (ver monitor/README.md).
+# Revisa el Diario de Centro América y el Congreso; si encuentra decretos nuevos abre un PR con
+# borradores en novedades/gt.json para que una persona los confirme. Nunca cambia el texto de una ley.
+name: Monitor de cambios en las leyes
+
+on:
+  schedule:
+    - cron: '0 13 * * *' # 7:00 en Guatemala, todos los días
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: monitor-de-cambios
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar pdftotext (texto de la edición del Diario)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Pruebas del monitor
+        run: node --test monitor/pruebas/*.test.mjs
+
+      - name: Revisar las fuentes
+        id: revisar
+        run: node monitor/revisar.mjs
+
+      - name: Guardar el estado y entregar los borradores en un PR
+        if: always() && steps.revisar.outcome != 'cancelled' && hashFiles('monitor/estado.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FECHA: ${{ steps.revisar.outputs.fecha }}
+        run: bash monitor/entregar.sh
