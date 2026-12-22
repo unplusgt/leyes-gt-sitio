@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "revisado": "2026-12-22T20:27:14.548Z",
+  "vistas": [
+    "dca-noticias:1312487",
+    "dca-noticias:1314890",
+    "dca-noticias:1314910",
+    "dca-noticias:1314577",
+    "dca-noticias:1314370",
+    "dca-noticias:1314073",
+    "dca-noticias:1313741",
+    "dca-noticias:1313519",
+    "dca-noticias:1313075",
+    "dca-noticias:1313067",
+    "dca-noticias:1313009",
+    "dca-noticias:1313049",
+    "dca-noticias:1312596",
+    "dca-noticias:1312598",
+    "dca-noticias:1312622",
+    "dca-noticias:1312440",
+    "dca-noticias:1311904",
+    "dca-noticias:1312005",
+    "dca-noticias:1311863",
+    "dca-noticias:1311552",
+    "dca-noticias:1311237",
+    "dca-noticias:1314952",
+    "dca-noticias:1314445",
+    "dca-noticias:1313844",
+    "dca-noticias:1312594",
+    "dca-noticias:1311235",
+    "dca-noticias:1311395"
+  ],
+  "decretos": [
+    "15-2026",
+    "26-2026",
+    "32-2026",
+    "33-2026"
+  ],
+  "acuerdos": [
+    "decreto gubernativo:9-2026",
+    "gubernativo:243-2026",
+    "gubernativo:205-2026",
+    "gubernativo:206-2026",
+    "ministerial:4051-2026",
+    "decreto gubernativo:8-2026",
+    "de directorio:54-2026",
+    "gubernativo:198-2025",
+    "gubernativo:207-2026",
+    "gubernativo:9-2026"
+  ],
+  "pendientes": [
+    {
+      "id": "2026-12-16-gt-decreto-15-2026",
+      "normaId": "gt-decreto-15-2026",
+      "fecha": "2026-12-16",
+      "tipo": "BORRADOR (nueva)",
+      "titulo": "BORRADOR: Decreto 15-2026 del Congreso",
+      "detalle": "BORRADOR: detectado en \"MP recibió 58 reportes por operaciones financieras anómalas\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 15-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/mp-recibio-58-reportes-por-operaciones-anomalas/"
+    },
+    {
+      "id": "2026-12-16-gt-decreto-26-2026",
+      "normaId": "gt-decreto-26-2026",
+      "fecha": "2026-12-16",
+      "tipo": "BORRADOR (nueva)",
+      "titulo": "BORRADOR: Decreto 26-2026 del Congreso",
+      "detalle": "BORRADOR: detectado en \"Riesgos de los datos compartidos en aplicaciones y redes sociales\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 26-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/riesgos-de-los-datos-compartidos-en-aplicaciones-y-redes-sociales/"
+    },
+    {
+      "id": "2026-12-18-gt-decreto-32-2026",
+      "normaId": "gt-decreto-32-2026",
+      "fecha": "2026-12-18",
+      "tipo": "BORRADOR (nueva)",
+      "titulo": "BORRADOR: Decreto 32-2026 del Congreso",
+      "detalle": "BORRADOR: detectado en \"La Ronda: veto al presupuesto, relevo en el Mides y resultados del estado de sitio en Zacapa e Izabal\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 32-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/la-ronda-veto-al-presupuesto-relevo-en-el-mides-y-resultados-del-estado-de-sitio-en-zacapa-e-izabal/"
+    },
+    {
+      "id": "2026-12-18-gt-decreto-33-2026",
+      "normaId": "gt-decreto-33-2026",
+      "fecha": "2026-12-18",
+      "tipo": "BORRADOR (nueva)",
+      "titulo": "BORRADOR: Decreto 33-2026 del Congreso",
+      "detalle": "BORRADOR: detectado en \"Congreso ratifica ampliación del Estado de Sitio\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 33-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/congreso-ratifica-ampliacion-del-estado-de-sitio/"
+    }
+  ],
+  "fuentes": {
+    "dca-legal": {
+      "estado": "ok",
+      "detalle": "Edición del 2026-12-22: 0 publicaciones (0 decretos del Congreso).",
+      "fecha": "2026-12-22T20:27:14.548Z"
+    },
+    "congreso": {
+      "estado": "bloqueado",
+      "detalle": "El cortafuegos del Congreso (Incapsula) rechazó la descarga automática.",
+      "fecha": "2026-12-22T20:27:14.548Z"
+    },
+    "dca-noticias": {
+      "estado": "ok",
+      "detalle": "27 noticias de los últimos 10 días citan decretos o acuerdos.",
+      "fecha": "2026-12-22T20:27:14.548Z"
+    }
+  }
+}
