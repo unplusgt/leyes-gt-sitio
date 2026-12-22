@@ -18,6 +18,12 @@ export function informe({ hoyISO, fuentes, analisis, pendientes }) {
     d.evidencias.slice(0, 5).forEach((s) => l.push(`- ${enlace(s)}`));
     l.push('');
   }
+  if (analisis.publicados?.length) {
+    l.push(`## Publicados hoy en el Diario oficial (ya propuestos antes)`, '');
+    for (const p of analisis.publicados)
+      l.push(`- **Decreto ${p.clave}**: ${enlace(p.evidencia)}. Usar esta fecha de publicación y este enlace en su novedad.`);
+    l.push('');
+  }
   l.push(`## Acuerdos y decretos del Ejecutivo (${analisis.acuerdos.length}, solo informativo)`, '');
   if (analisis.acuerdos.length === 0) l.push('Ninguno nuevo.', '');
   for (const a of analisis.acuerdos) l.push(`- **${a.nombre}**: ${enlace(a.evidencias[0])}`);

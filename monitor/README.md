@@ -12,7 +12,7 @@ cambia aquí: la reforma se carga después en leyes-gt con el importador y pasa 
 
 | Fuente | Qué da | Estado |
 |---|---|---|
-| Diario de Centro América · edición legal del día (`legal.dca.gob.gt`) | La publicación oficial: el PDF del día con decretos del Congreso y acuerdos gubernativos, ministeriales y del Directorio de la SAT | Funciona. El PDF (`/Content/PDF/DocumentoDelDiaPdf.pdf`, unos 45 MB) solo se entrega con el Referer del sitio; se lee con `pdftotext` y se divide por encabezado ("DECRETO NÚMERO 33-2026"). Solo muestra la edición de hoy: si un día falla, las noticias sirven de respaldo |
+| Diario de Centro América · edición legal del día (`legal.dca.gob.gt`) | La publicación oficial: el PDF del día con decretos del Congreso y acuerdos gubernativos, ministeriales y del Directorio de la SAT | Funciona. El PDF (`/Content/PDF/DocumentoDelDiaPdf.pdf`, unos 45 MB) solo se entrega con el Referer del sitio; se lee con `pdftotext` (o con OCR `tesseract` en español si la edición viene escaneada, unos 3 minutos) y se divide por encabezado ("DECRETO NÚMERO 33-2026"). Solo muestra la edición de hoy: si un día falla, las noticias sirven de respaldo |
 | Congreso · decretos aprobados (`congreso.gob.gt`) | Índice de decretos con su PDF | Su cortafuegos (Incapsula) suele rechazar descargas automáticas: queda "bloqueado" sin detener lo demás |
 | Diario de Centro América · noticias (`dca.gob.gt/wp-json`) | Noticias de decretos aprobados, vetados y publicados | Funciona; no es la publicación oficial, solo la señal |
 
@@ -34,7 +34,9 @@ cambia aquí: la reforma se carga después en leyes-gt con el importador y pasa 
    la cola. Si la entrega falla a medias, los pendientes siguen en `main` y la siguiente ejecución
    los reintenta: los ids que la rama ya tiene se omiten, así que no se duplican ni se pisan las
    entradas que una persona ya editó. Por eso **no hay que cambiar el `id`** de un borrador.
-5. Los acuerdos y decretos del Ejecutivo solo aparecen en el informe (`monitor/informe.md`).
+5. Los acuerdos y decretos del Ejecutivo solo aparecen en el informe (`monitor/informe.md`). Si un
+   decreto ya propuesto (por una noticia) sale después en la edición oficial, el informe lo indica
+   con la fecha y el enlace oficial para corregir su novedad.
 
 ## Revisar un PR del monitor
 
@@ -54,7 +56,7 @@ node monitor/revisar.mjs                 # una revisión real (escribe estado e 
 node monitor/validar.mjs                 # valida novedades/*.json como la app
 ```
 
-Sin dependencias de npm: Node 22 y `pdftotext` (paquete `poppler-utils`, el flujo lo instala).
+Sin dependencias de npm: Node 22, `pdftotext`/`pdftoppm` (`poppler-utils`) y `tesseract` con español (`tesseract-ocr-spa`); el flujo los instala.
 Detrás de un proxy, Node necesita `NODE_USE_ENV_PROXY=1` para usar `HTTPS_PROXY`.
 
 ## Ajustes de GitHub que necesita
