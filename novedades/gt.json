@@ -6,72 +6,32 @@
     {
       "id": "2026-12-23-gt-decreto-101-97-reforma-2-2026",
       "normaId": "gt-decreto-101-97",
-      "fecha": "2026-12-23",
-      "tipo": "BORRADOR (reforma)",
-      "titulo": "BORRADOR: Decreto 2-2026 reforma el Decreto 101-97",
-      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "fecha": "2026-02-12",
+      "tipo": "reforma",
+      "titulo": "Reformas a la Ley Orgánica del Presupuesto (Decreto 2-2026)",
+      "detalle": "Reforma y deroga artículos de la Ley Orgánica del Presupuesto, la Ley de los Consejos de Desarrollo Urbano y Rural y el presupuesto de 2025 para agilizar los proyectos de los consejos de desarrollo. Entre otros cambios, da a las entidades un máximo de 30 días para presentar observaciones a los avales de esos proyectos.",
       "decreto": "Decreto 2-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/scep-reformas-fortalecen-siscode/"
     },
     {
-      "id": "2026-12-23-gt-decreto-3-2026",
-      "normaId": "gt-decreto-3-2026",
-      "fecha": "2026-12-23",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 3-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
-      "decreto": "Decreto 3-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+      "id": "2026-12-23-gt-decreto-11-2002-reforma-2-2026",
+      "normaId": "gt-decreto-11-2002",
+      "fecha": "2026-02-12",
+      "tipo": "reforma",
+      "titulo": "Reformas a la Ley de los Consejos de Desarrollo (Decreto 2-2026)",
+      "detalle": "Reforma y deroga artículos de la Ley Orgánica del Presupuesto, la Ley de los Consejos de Desarrollo Urbano y Rural y el presupuesto de 2025 para agilizar los proyectos de los consejos de desarrollo. Entre otros cambios, da a las entidades un máximo de 30 días para presentar observaciones a los avales de esos proyectos.",
+      "decreto": "Decreto 2-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/scep-reformas-fortalecen-siscode/"
     },
     {
       "id": "2026-12-23-gt-decreto-6-2026",
-      "normaId": "gt-decreto-6-2026",
-      "fecha": "2026-12-23",
-      "tipo": "BORRADOR (reforma)",
-      "titulo": "BORRADOR: Decreto 6-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "normaId": "gt-decreto-431",
+      "fecha": "2026-03-02",
+      "tipo": "reforma",
+      "titulo": "Se deroga el impuesto de herencias, legados y donaciones (Decreto 6-2026)",
+      "detalle": "Deroga el Decreto 431 de 1947, Ley sobre el Impuesto de Herencias, Legados y Donaciones. Rige desde el 2 de abril de 2026 y exonera también los procesos que estaban en trámite.",
       "decreto": "Decreto 6-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
-    },
-    {
-      "id": "2026-12-23-gt-decreto-11-2026",
-      "normaId": "gt-decreto-11-2026",
-      "fecha": "2026-12-23",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 11-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
-      "decreto": "Decreto 11-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
-    },
-    {
-      "id": "2026-12-23-gt-decreto-16-2026",
-      "normaId": "gt-decreto-16-2026",
-      "fecha": "2026-12-23",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 16-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
-      "decreto": "Decreto 16-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
-    },
-    {
-      "id": "2026-12-23-gt-decreto-22-2026",
-      "normaId": "gt-decreto-22-2026",
-      "fecha": "2026-12-23",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 22-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
-      "decreto": "Decreto 22-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
-    },
-    {
-      "id": "2026-12-23-gt-decreto-25-2026",
-      "normaId": "gt-decreto-25-2026",
-      "fecha": "2026-12-23",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 25-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
-      "decreto": "Decreto 25-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/congreso-de-la-republica-deroga-impuesto-a-herencias/"
     },
     {
       "id": "2026-12-16-gt-decreto-15-2026",
