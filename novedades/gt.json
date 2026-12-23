@@ -6,42 +6,32 @@
     {
       "id": "2026-12-16-gt-decreto-15-2026",
       "normaId": "gt-decreto-15-2026",
-      "fecha": "2026-12-16",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 15-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"MP recibió 58 reportes por operaciones financieras anómalas\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "fecha": "2026-06-17",
+      "tipo": "nueva",
+      "titulo": "Nueva ley contra el lavado de dinero (Decreto 15-2026)",
+      "detalle": "Ley Integral para la Prevención y Represión del Lavado de Dinero u Otros Activos y del Financiamiento del Terrorismo. Sustituye las leyes anteriores sobre lavado de dinero y financiamiento del terrorismo. Entró en vigor tres meses después de su publicación y su reglamento rige desde el 22 de diciembre de 2026.",
       "decreto": "Decreto 15-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/mp-recibio-58-reportes-por-operaciones-anomalas/"
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/arevalo-sanciona-ley-antilavado/"
     },
     {
       "id": "2026-12-16-gt-decreto-26-2026",
       "normaId": "gt-decreto-26-2026",
-      "fecha": "2026-12-16",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 26-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"Riesgos de los datos compartidos en aplicaciones y redes sociales\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "fecha": "2026-11-17",
+      "tipo": "aviso",
+      "titulo": "Ley Marco de Ciberseguridad, suspendida por la CC (Decreto 26-2026)",
+      "detalle": "Publicada el 17 de noviembre de 2026. Un día antes de que entrara en vigor, la Corte de Constitucionalidad otorgó un amparo provisional y la ley quedó en suspenso mientras se resuelve.",
       "decreto": "Decreto 26-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/riesgos-de-los-datos-compartidos-en-aplicaciones-y-redes-sociales/"
-    },
-    {
-      "id": "2026-12-18-gt-decreto-32-2026",
-      "normaId": "gt-decreto-32-2026",
-      "fecha": "2026-12-18",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 32-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"La Ronda: veto al presupuesto, relevo en el Mides y resultados del estado de sitio en Zacapa e Izabal\". Confirmar en el Diario de Centro América y escribir qué cambia.",
-      "decreto": "Decreto 32-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/la-ronda-veto-al-presupuesto-relevo-en-el-mides-y-resultados-del-estado-de-sitio-en-zacapa-e-izabal/"
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/cc-frena-ley-de-ciberseguridad/"
     },
     {
       "id": "2026-12-18-gt-decreto-33-2026",
       "normaId": "gt-decreto-33-2026",
-      "fecha": "2026-12-18",
-      "tipo": "BORRADOR (nueva)",
-      "titulo": "BORRADOR: Decreto 33-2026 del Congreso",
-      "detalle": "BORRADOR: detectado en \"Congreso ratifica ampliación del Estado de Sitio\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "fecha": "2026-12-22",
+      "tipo": "aviso",
+      "titulo": "Congreso ratifica el estado de sitio (Decreto 33-2026)",
+      "detalle": "Ratifica la prórroga y ampliación del estado de sitio por 30 días en Izabal, Zacapa y Escuintla, y en Ixchiguán y Tajumulco (San Marcos). Confirma el Decreto Gubernativo 9-2026.",
       "decreto": "Decreto 33-2026",
-      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/congreso-ratifica-ampliacion-del-estado-de-sitio/"
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/se-oficializa-la-ratificacion-del-estado-de-sitio/"
     }
   ]
 }
