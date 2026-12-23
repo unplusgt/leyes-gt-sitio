@@ -71,7 +71,7 @@ function preparar() {
   execFileSync('mkdir', ['-p', bin]);
   writeFileSync(
     join(bin, 'gh'),
-    `#!/bin/sh\necho "$*" >> "${tmp}/gh.log"\ncase "$1 $2" in\n "pr list") cat "${tmp}/abierto" 2>/dev/null; true;;\n "pr create") echo https://github.com/x/y/pull/9;;\nesac\n`,
+    `#!/bin/sh\necho "$*" >> "${tmp}/gh.log"\ncase "$1 $2" in\n "pr list") cat "${tmp}/abierto" 2>/dev/null; true;;\n "pr create") echo https://github.com/x/y/pull/9;;\n "pr comment") cat "$5" > "${tmp}/comentario.md";;\nesac\n`,
     { mode: 0o755 },
   );
   return { origen, bin };
@@ -136,4 +136,6 @@ test('falla la entrega después de guardar el estado: se recupera sin duplicar n
   assert.equal(final.find((n) => n.id === 'b').tipo, 'BORRADOR (nueva)', 'lo nuevo llega como borrador');
   assert.deepEqual(enRemoto(origen, 'main', 'monitor/estado.json').pendientes, []);
   assert.match(readFileSync(join(tmp, 'gh.log'), 'utf8'), /pr comment https:\/\/github.com\/x\/y\/pull\/9/);
+  // El comentario lleva el informe de esta ejecución, no el viejo que trae la rama del PR.
+  assert.equal(readFileSync(join(tmp, 'comentario.md'), 'utf8'), '# Informe tres\n');
 });

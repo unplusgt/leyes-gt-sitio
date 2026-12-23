@@ -91,3 +91,20 @@ test('la validación aplica las reglas de la app', () => {
   assert.equal(errores.length, 4);
   assert.deepEqual(erroresArchivo({ version: 2, pais: 'gt', actualizado: '2026-12-21', novedades: [] }).length, 1);
 });
+
+test('una nota que repasa varias leyes solo atribuye la reforma al decreto de esa oración', () => {
+  // Forma de la nota del Diario del 23 dic 2026 "Diputados aprobaron 11 leyes económicas en 2026".
+  const texto =
+    'Entre ellas, están las que modifican y hacen ampliaciones presupuestarias, como el Decreto 2-2026, Reformas a la Ley Orgánica del Presupuesto (Decreto 101-97), Ley de Consejos de Desarrollo. ' +
+    'El Decreto 3-2026 amplía el Presupuesto General de Ingresos y Egresos del Estado de 2026. ' +
+    'De ellas, destacan el Decreto 6-2026, que deroga la Ley sobre el Impuesto de Herencias, Legados y Donaciones. ' +
+    'Los parlamentarios aprobaron el Decreto 25-2026, que exime del IVA a las importaciones.';
+  const a = analizar([noticia(20, 'Diputados aprobaron 11 leyes económicas en 2026', texto)], ESTADO_INICIAL, HOY);
+  const por = Object.fromEntries(a.decretos.map((d) => [d.clave, d]));
+  assert.deepEqual(por['2-2026'].reformaA, ['101-97']);
+  assert.deepEqual(por['3-2026'].reformaA, []);
+  assert.equal(por['3-2026'].reforma, false);
+  assert.deepEqual(por['6-2026'].reformaA, []);
+  assert.equal(por['6-2026'].reforma, true, 'deroga: cambia otra ley, aunque no se cite por número');
+  assert.equal(entradasDe(por['25-2026'])[0].normaId, 'gt-decreto-25-2026');
+});
