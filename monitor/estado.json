@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revisado": "2026-12-22T20:27:14.548Z",
+  "revisado": "2026-12-23T19:24:38.100Z",
   "vistas": [
     "dca-noticias:1312487",
     "dca-noticias:1314890",
@@ -28,13 +28,30 @@
     "dca-noticias:1313844",
     "dca-noticias:1312594",
     "dca-noticias:1311235",
-    "dca-noticias:1311395"
+    "dca-noticias:1311395",
+    "dca-legal:2026-12-23:ACUERDO GUBERNATIVO NÚMERO 204-2026",
+    "dca-legal:2026-12-23:ACUERDO GUBERNATIVO NÚMERO 212-2026",
+    "dca-legal:2026-12-23:ACUERDO MINISTERIAL NÚMERO 5352-2026",
+    "dca-legal:2026-12-23:ACUERDO MINISTERIAL NÚMERO 5353-2026",
+    "dca-legal:2026-12-23:ACUERDO GUBERNATIVO NÚMERO 246-2026",
+    "dca-legal:2026-12-23:ACUERDO MINISTERIAL NÚMERO 245-2026",
+    "dca-legal:2026-12-23:ACUERDO MINISTERIAL NÚMERO 668-2026",
+    "dca-noticias:1315026",
+    "dca-noticias:1315038",
+    "dca-noticias:1314946"
   ],
   "decretos": [
     "15-2026",
     "26-2026",
     "32-2026",
-    "33-2026"
+    "33-2026",
+    "2-2026",
+    "3-2026",
+    "6-2026",
+    "11-2026",
+    "16-2026",
+    "22-2026",
+    "25-2026"
   ],
   "acuerdos": [
     "decreto gubernativo:9-2026",
@@ -46,24 +63,104 @@
     "de directorio:54-2026",
     "gubernativo:198-2025",
     "gubernativo:207-2026",
-    "gubernativo:9-2026"
+    "gubernativo:9-2026",
+    "gubernativo:204-2026",
+    "gubernativo:212-2026",
+    "ministerial:1884-2026",
+    "ministerial:5352-2026",
+    "ministerial:5353-2026",
+    "ministerial:3871-2026",
+    "gubernativo:246-2026",
+    "ministerial:245-2026",
+    "ministerial:668-2026"
   ],
-  "pendientes": [],
+  "pendientes": [
+    {
+      "id": "2026-12-23-gt-decreto-101-97-reforma-2-2026",
+      "normaId": "gt-decreto-101-97",
+      "fecha": "2026-12-23",
+      "tipo": "BORRADOR (reforma)",
+      "titulo": "BORRADOR: Decreto 2-2026 reforma el Decreto 101-97",
+      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 2-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+    },
+    {
+      "id": "2026-12-23-gt-decreto-101-97-reforma-3-2026",
+      "normaId": "gt-decreto-101-97",
+      "fecha": "2026-12-23",
+      "tipo": "BORRADOR (reforma)",
+      "titulo": "BORRADOR: Decreto 3-2026 reforma el Decreto 101-97",
+      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 3-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+    },
+    {
+      "id": "2026-12-23-gt-decreto-101-97-reforma-6-2026",
+      "normaId": "gt-decreto-101-97",
+      "fecha": "2026-12-23",
+      "tipo": "BORRADOR (reforma)",
+      "titulo": "BORRADOR: Decreto 6-2026 reforma el Decreto 101-97",
+      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 6-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+    },
+    {
+      "id": "2026-12-23-gt-decreto-101-97-reforma-11-2026",
+      "normaId": "gt-decreto-101-97",
+      "fecha": "2026-12-23",
+      "tipo": "BORRADOR (reforma)",
+      "titulo": "BORRADOR: Decreto 11-2026 reforma el Decreto 101-97",
+      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 11-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+    },
+    {
+      "id": "2026-12-23-gt-decreto-101-97-reforma-16-2026",
+      "normaId": "gt-decreto-101-97",
+      "fecha": "2026-12-23",
+      "tipo": "BORRADOR (reforma)",
+      "titulo": "BORRADOR: Decreto 16-2026 reforma el Decreto 101-97",
+      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 16-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+    },
+    {
+      "id": "2026-12-23-gt-decreto-101-97-reforma-22-2026",
+      "normaId": "gt-decreto-101-97",
+      "fecha": "2026-12-23",
+      "tipo": "BORRADOR (reforma)",
+      "titulo": "BORRADOR: Decreto 22-2026 reforma el Decreto 101-97",
+      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 22-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+    },
+    {
+      "id": "2026-12-23-gt-decreto-101-97-reforma-25-2026",
+      "normaId": "gt-decreto-101-97",
+      "fecha": "2026-12-23",
+      "tipo": "BORRADOR (reforma)",
+      "titulo": "BORRADOR: Decreto 25-2026 reforma el Decreto 101-97",
+      "detalle": "BORRADOR: detectado en \"Diputados aprobaron 11 leyes económicas en 2026\". Confirmar en el Diario de Centro América y escribir qué cambia.",
+      "decreto": "Decreto 25-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/diputados-aprobaron-11-leyes-economicas-en-2026/"
+    }
+  ],
   "fuentes": {
     "dca-legal": {
       "estado": "ok",
-      "detalle": "Edición del 2026-12-22: 0 publicaciones (0 decretos del Congreso).",
-      "fecha": "2026-12-22T20:27:14.548Z"
+      "detalle": "Edición del 2026-12-23: 7 publicaciones (0 decretos del Congreso). Edición escaneada, leída con OCR: revisar los números con cuidado.",
+      "fecha": "2026-12-23T19:24:38.100Z"
     },
     "congreso": {
       "estado": "bloqueado",
       "detalle": "El cortafuegos del Congreso (Incapsula) rechazó la descarga automática.",
-      "fecha": "2026-12-22T20:27:14.548Z"
+      "fecha": "2026-12-23T19:24:38.100Z"
     },
     "dca-noticias": {
       "estado": "ok",
-      "detalle": "27 noticias de los últimos 10 días citan decretos o acuerdos.",
-      "fecha": "2026-12-22T20:27:14.548Z"
+      "detalle": "30 noticias de los últimos 10 días citan decretos o acuerdos.",
+      "fecha": "2026-12-23T19:24:38.100Z"
     }
   }
 }
