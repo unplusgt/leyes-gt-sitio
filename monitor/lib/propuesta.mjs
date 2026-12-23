@@ -21,6 +21,7 @@ const porPrioridad = (a, b) => (PRIORIDAD[a.fuente] ?? 9) - (PRIORIDAD[b.fuente]
  * Analiza las señales que el estado no ha visto.
  * - `decretos`: decretos del Congreso recientes (este año o el anterior) que aún no se propusieron.
  * - `acuerdos`: acuerdos y decretos gubernativos recientes, solo para el informe.
+ * - `publicados`: decretos ya propuestos que ahora aparecen en la edición oficial del Diario.
  */
 export function analizar(senales, estado, hoy) {
   const vistas = new Set(estado.vistas);
@@ -31,6 +32,7 @@ export function analizar(senales, estado, hoy) {
 
   const decretos = new Map();
   const acuerdos = new Map();
+  const publicados = new Map();
   for (const s of nuevas) {
     const texto = `${s.titulo}. ${s.texto ?? ''}`;
     const citados = extraerDecretos(texto);
@@ -40,7 +42,12 @@ export function analizar(senales, estado, hoy) {
     // Un decreto reciente que habla de reformas apunta a las leyes antiguas citadas en el mismo texto.
     const reforma = hablaDeReforma(texto);
     for (const d of recientes) {
-      if (yaDecretos.has(d.clave)) continue;
+      if (yaDecretos.has(d.clave)) {
+        // Ya propuesto (p. ej. por una noticia): si ahora sale en la edición oficial, se avisa para
+        // que quien revisa ponga la fecha de publicación y el enlace oficial.
+        if (s.fuente === 'dca-legal') publicados.set(d.clave, { clave: d.clave, evidencia: s });
+        continue;
+      }
       const actual = decretos.get(d.clave) ?? { clave: d.clave, anio: d.anio, evidencias: [], reformaA: new Set(), reforma: false };
       actual.evidencias.push(s);
       if (reforma) {
@@ -66,6 +73,7 @@ export function analizar(senales, estado, hoy) {
     nuevas,
     decretos: lista.sort((a, b) => a.anio - b.anio || parseInt(a.clave) - parseInt(b.clave)),
     acuerdos: [...acuerdos.values()].map((a) => ({ ...a, evidencias: a.evidencias.sort(porPrioridad) })),
+    publicados: [...publicados.values()],
   };
 }
 
