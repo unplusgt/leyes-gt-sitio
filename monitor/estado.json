@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revisado": "2026-12-23T19:24:38.100Z",
+  "revisado": "2026-12-24T19:19:54.476Z",
   "vistas": [
     "dca-noticias:1312487",
     "dca-noticias:1314890",
@@ -38,7 +38,8 @@
     "dca-legal:2026-12-23:ACUERDO MINISTERIAL NÚMERO 668-2026",
     "dca-noticias:1315026",
     "dca-noticias:1315038",
-    "dca-noticias:1314946"
+    "dca-noticias:1314946",
+    "dca-noticias:1315521"
   ],
   "decretos": [
     "15-2026",
@@ -79,17 +80,17 @@
     "dca-legal": {
       "estado": "ok",
       "detalle": "Edición del 2026-12-23: 7 publicaciones (0 decretos del Congreso). Edición escaneada, leída con OCR: revisar los números con cuidado.",
-      "fecha": "2026-12-23T19:24:38.100Z"
+      "fecha": "2026-12-24T19:19:54.476Z"
     },
     "congreso": {
       "estado": "bloqueado",
       "detalle": "El cortafuegos del Congreso (Incapsula) rechazó la descarga automática.",
-      "fecha": "2026-12-23T19:24:38.100Z"
+      "fecha": "2026-12-24T19:19:54.476Z"
     },
     "dca-noticias": {
       "estado": "ok",
-      "detalle": "30 noticias de los últimos 10 días citan decretos o acuerdos.",
-      "fecha": "2026-12-23T19:24:38.100Z"
+      "detalle": "31 noticias de los últimos 10 días citan decretos o acuerdos.",
+      "fecha": "2026-12-24T19:19:54.476Z"
     }
   }
 }
