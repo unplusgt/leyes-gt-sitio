@@ -1,6 +1,67 @@
 {
   "version": 1,
   "pais": "gt",
-  "actualizado": "2026-12-21",
-  "novedades": []
+  "actualizado": "2026-12-23",
+  "novedades": [
+    {
+      "id": "2026-12-23-gt-decreto-101-97-reforma-2-2026",
+      "normaId": "gt-decreto-101-97",
+      "fecha": "2026-02-09",
+      "tipo": "reforma",
+      "titulo": "Reforma a la Ley Orgánica del Presupuesto (Decreto 2-2026)",
+      "detalle": "Reforma el artículo 45 Ter: los saldos sin ejecutar de las asignaciones extraordinarias de los Consejos Departamentales de Desarrollo pasan al año siguiente, las obras sin avance en dos ejercicios devuelven los recursos y Finanzas debe desembolsar contra avance en un máximo de 15 días hábiles. Publicado el 9 de febrero de 2026; rige desde el día siguiente.",
+      "decreto": "Decreto 2-2026",
+      "fuente": "https://www.congreso.gob.gt/assets/uploads/info_legislativo/decretos/45896-2-2026.pdf"
+    },
+    {
+      "id": "2026-12-23-gt-decreto-11-2002-reforma-2-2026",
+      "normaId": "gt-decreto-11-2002",
+      "fecha": "2026-02-09",
+      "tipo": "reforma",
+      "titulo": "Reforma a la Ley de los Consejos de Desarrollo (Decreto 2-2026)",
+      "detalle": "Reforma el artículo 30: las entidades públicas deben responder en un máximo de 30 días calendario a las solicitudes de avales, permisos y dictámenes de los proyectos de los Consejos Departamentales de Desarrollo. Si no responden, el proyecto puede continuar. Publicado el 9 de febrero de 2026; rige desde el día siguiente.",
+      "decreto": "Decreto 2-2026",
+      "fuente": "https://www.congreso.gob.gt/assets/uploads/info_legislativo/decretos/45896-2-2026.pdf"
+    },
+    {
+      "id": "2026-12-23-gt-decreto-6-2026",
+      "normaId": "gt-decreto-431",
+      "fecha": "2026-03-02",
+      "tipo": "reforma",
+      "titulo": "Se deroga el impuesto de herencias, legados y donaciones (Decreto 6-2026)",
+      "detalle": "Deroga el Decreto 431, Ley sobre el Impuesto de Herencias, Legados y Donaciones, y ajusta el artículo 7 de la Ley del IVA. Publicado el 2 de marzo de 2026; rige treinta días después de su publicación.",
+      "decreto": "Decreto 6-2026",
+      "fuente": "https://www.congreso.gob.gt/assets/uploads/info_legislativo/decretos/62c33-6-2026.pdf"
+    },
+    {
+      "id": "2026-12-16-gt-decreto-15-2026",
+      "normaId": "gt-decreto-15-2026",
+      "fecha": "2026-06-17",
+      "tipo": "nueva",
+      "titulo": "Nueva ley contra el lavado de dinero (Decreto 15-2026)",
+      "detalle": "Ley Integral para la Prevención y Represión del Lavado de Dinero u Otros Activos y del Financiamiento del Terrorismo. Deroga los Decretos 67-2001 (Ley contra el Lavado de Dinero) y 58-2005 (Ley contra el Financiamiento del Terrorismo). Entró en vigor a los tres meses de su publicación.",
+      "decreto": "Decreto 15-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/arevalo-sanciona-ley-antilavado/"
+    },
+    {
+      "id": "2026-12-16-gt-decreto-26-2026",
+      "normaId": "gt-decreto-26-2026",
+      "fecha": "2026-11-17",
+      "tipo": "aviso",
+      "titulo": "Ley Marco de Ciberseguridad, suspendida por la CC (Decreto 26-2026)",
+      "detalle": "Publicada el 17 de noviembre de 2026 para entrar en vigor treinta días después. Según el Diario de Centro América, la Corte de Constitucionalidad otorgó un amparo provisional y la ley quedó en suspenso mientras se resuelve.",
+      "decreto": "Decreto 26-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/cc-frena-ley-de-ciberseguridad/"
+    },
+    {
+      "id": "2026-12-18-gt-decreto-33-2026",
+      "normaId": "gt-decreto-33-2026",
+      "fecha": "2026-12-22",
+      "tipo": "aviso",
+      "titulo": "Congreso ratifica el estado de sitio (Decreto 33-2026)",
+      "detalle": "Ratifica el Decreto Gubernativo 9-2026, que declara estado de sitio por 30 días en Izabal, Zacapa y Escuintla, y en Ixchiguán y Tajumulco (San Marcos). También reforma su artículo 4 para exceptuar a las empresas de seguridad privada registradas y a quienes tienen licencia de portación de armas. Rige desde su publicación, el 22 de diciembre de 2026.",
+      "decreto": "Decreto 33-2026",
+      "fuente": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/se-oficializa-la-ratificacion-del-estado-de-sitio/"
+    }
+  ]
 }
