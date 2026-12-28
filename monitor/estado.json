@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revisado": "2026-12-27T18:18:16.163Z",
+  "revisado": "2026-12-28T23:06:45.648Z",
   "vistas": [
     "dca-noticias:1312487",
     "dca-noticias:1314890",
@@ -40,7 +40,15 @@
     "dca-noticias:1315038",
     "dca-noticias:1314946",
     "dca-noticias:1315521",
-    "dca-noticias:1315560"
+    "dca-noticias:1315560",
+    "dca-legal:2026-12-28:ACUERDO GUBERNATIVO NÚMERO 218-2026",
+    "dca-legal:2026-12-28:ACUERDO GUBERNATIVO NÚMERO 249-2026",
+    "dca-legal:2026-12-28:ACUERDO MINISTERIAL NÚMERO 261-2026",
+    "dca-legal:2026-12-28:ACUERDO MINISTERIAL NÚMERO 294-2026",
+    "dca-legal:2026-12-28:ACUERDO MINISTERIAL NÚMERO 1095-2026",
+    "dca-legal:2026-12-28:ACUERDO MINISTERIAL NÚMERO 1134-2026",
+    "dca-legal:2026-12-28:ACUERDO NÚMERO 2-2026",
+    "dca-legal:2026-12-28:ACUERDO NUMERO 243-2026"
   ],
   "decretos": [
     "15-2026",
@@ -74,24 +82,31 @@
     "ministerial:3871-2026",
     "gubernativo:246-2026",
     "ministerial:245-2026",
-    "ministerial:668-2026"
+    "ministerial:668-2026",
+    "gubernativo:218-2026",
+    "gubernativo:249-2026",
+    "ministerial:261-2026",
+    "ministerial:294-2026",
+    "ministerial:1095-2026",
+    "ministerial:1134-2026",
+    "ministerial:204-2025"
   ],
   "pendientes": [],
   "fuentes": {
     "dca-legal": {
       "estado": "ok",
-      "detalle": "Edición del 2026-12-23: 7 publicaciones (0 decretos del Congreso). Edición escaneada, leída con OCR: revisar los números con cuidado.",
-      "fecha": "2026-12-27T18:18:16.163Z"
+      "detalle": "Edición del 2026-12-28: 8 publicaciones (0 decretos del Congreso). Edición escaneada, leída con OCR: revisar los números con cuidado.",
+      "fecha": "2026-12-28T23:06:45.648Z"
     },
     "congreso": {
       "estado": "bloqueado",
       "detalle": "El cortafuegos del Congreso (Incapsula) rechazó la descarga automática.",
-      "fecha": "2026-12-27T18:18:16.163Z"
+      "fecha": "2026-12-28T23:06:45.648Z"
     },
     "dca-noticias": {
       "estado": "ok",
-      "detalle": "20 noticias de los últimos 10 días citan decretos o acuerdos.",
-      "fecha": "2026-12-27T18:18:16.163Z"
+      "detalle": "15 noticias de los últimos 10 días citan decretos o acuerdos.",
+      "fecha": "2026-12-28T23:06:45.648Z"
     }
   }
 }
