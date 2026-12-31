@@ -17,6 +17,28 @@ export const ESTADO_INICIAL = { version: 1, revisado: null, vistas: [], decretos
 const PRIORIDAD = { 'dca-legal': 0, congreso: 1, 'dca-noticias': 2 };
 const porPrioridad = (a, b) => (PRIORIDAD[a.fuente] ?? 9) - (PRIORIDAD[b.fuente] ?? 9) || a.fecha.localeCompare(b.fecha);
 
+/** Oraciones de un texto (corte antes de mayúscula, para no partir "Decreto No. 6-91"). */
+export const oraciones = (texto) => texto.split(/(?<=[.;!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡"“])/u);
+
+/**
+ * ¿El decreto `clave` reforma algo, y qué leyes antiguas? En una noticia solo cuentan las oraciones
+ * que nombran ese decreto: una nota que repasa once leyes del año no debe atribuirles a todas la
+ * reforma que menciona una sola. En una sección de la edición oficial (`completo`), el texto entero
+ * es del decreto y vale todo lo que cita.
+ */
+export function reformasDe(clave, texto, { completo, desde }) {
+  const partes = completo ? [texto] : oraciones(texto).filter((o) => extraerDecretos(o).some((d) => d.clave === clave && !d.gubernativo));
+  const conReforma = partes.filter(hablaDeReforma);
+  const reformaA = new Set(
+    conReforma.flatMap((o) =>
+      extraerDecretos(o)
+        .filter((d) => !d.gubernativo && d.anio < desde)
+        .map((d) => d.clave),
+    ),
+  );
+  return { reforma: conReforma.length > 0, reformaA: [...reformaA] };
+}
+
 /**
  * Analiza las señales que el estado no ha visto.
  * - `decretos`: decretos del Congreso recientes (este año o el anterior) que aún no se propusieron.
@@ -38,10 +60,8 @@ export function analizar(senales, estado, hoy) {
     const citados = extraerDecretos(texto);
     // Una sección de la edición oficial trae su propio decreto: los demás que cite son referencias.
     const recientes = citados.filter((d) => !d.gubernativo && d.anio >= desde && (!s.decreto || d.clave === s.decreto));
-    const antiguos = citados.filter((d) => !d.gubernativo && d.anio < desde).map((d) => d.clave);
-    // Un decreto reciente que habla de reformas apunta a las leyes antiguas citadas en el mismo texto.
-    const reforma = hablaDeReforma(texto);
     for (const d of recientes) {
+      const { reforma, reformaA } = reformasDe(d.clave, texto, { completo: Boolean(s.decreto), desde });
       if (yaDecretos.has(d.clave)) {
         // Ya propuesto (p. ej. por una noticia): si ahora sale en la edición oficial, se avisa para
         // que quien revisa ponga la fecha de publicación y el enlace oficial.
@@ -50,10 +70,8 @@ export function analizar(senales, estado, hoy) {
       }
       const actual = decretos.get(d.clave) ?? { clave: d.clave, anio: d.anio, evidencias: [], reformaA: new Set(), reforma: false };
       actual.evidencias.push(s);
-      if (reforma) {
-        actual.reforma = true;
-        antiguos.forEach((a) => actual.reformaA.add(a));
-      }
+      if (reforma) actual.reforma = true;
+      reformaA.forEach((a) => actual.reformaA.add(a));
       decretos.set(d.clave, actual);
     }
     const ejecutivo = [

@@ -41,6 +41,8 @@ fi
 ABIERTO=$(gh pr list --state open --base main --json headRefName,url \
   --jq '[.[] | select(.headRefName | startswith("monitor/novedades-"))][0] // empty | "\(.headRefName) \(.url)"')
 cp monitor/estado.json "$RUNNER_TEMP/estado.json"
+# El informe de hoy: la rama del PR tiene uno viejo.
+cp monitor/informe.md "$RUNNER_TEMP/informe.md"
 if [ -n "$ABIERTO" ]; then
   RAMA=${ABIERTO%% *}
   URL=${ABIERTO#* }
@@ -63,11 +65,11 @@ if [ "$N" -gt 0 ]; then
   git push -q origin "HEAD:refs/heads/${RAMA}"
   TITULO="Novedades por revisar: ${N} borrador(es) del ${FECHA}"
   if [ -n "$URL" ]; then
-    gh pr comment "$URL" --body-file monitor/informe.md >/dev/null
-  elif ! URL=$(gh pr create --base main --head "$RAMA" --title "$TITULO" --body-file monitor/informe.md --assignee "${GITHUB_REPOSITORY_OWNER:-unplusgt}"); then
+    gh pr comment "$URL" --body-file "$RUNNER_TEMP/informe.md" >/dev/null
+  elif ! URL=$(gh pr create --base main --head "$RAMA" --title "$TITULO" --body-file "$RUNNER_TEMP/informe.md" --assignee "${GITHUB_REPOSITORY_OWNER:-unplusgt}"); then
     # Si el repositorio no permite que Actions abra PR, se avisa con un issue.
     printf '%s\n\nRama con los borradores: `%s` (abre el PR desde ahí).\n\nPara que el monitor abra el PR solo: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".\n' \
-      "$(cat monitor/informe.md)" "$RAMA" > "$RUNNER_TEMP/issue.md"
+      "$(cat "$RUNNER_TEMP/informe.md")" "$RAMA" > "$RUNNER_TEMP/issue.md"
     URL=$(gh issue create --title "$TITULO" --body-file "$RUNNER_TEMP/issue.md" --assignee "${GITHUB_REPOSITORY_OWNER:-unplusgt}")
   fi
   echo "Entregado en: $URL" | tee -a "$RESUMEN"
