@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revisado": "2026-12-30T23:33:57.814Z",
+  "revisado": "2026-12-31T20:19:55.964Z",
   "vistas": [
     "dca-noticias:1312487",
     "dca-noticias:1314890",
@@ -79,7 +79,8 @@
     "dca-legal:2026-12-30:ACUERDO NÚMERO 512-2026",
     "dca-noticias:1317009",
     "dca-noticias:1317374",
-    "dca-noticias:1316903"
+    "dca-noticias:1316903",
+    "dca-noticias:1316448"
   ],
   "decretos": [
     "15-2026",
@@ -150,17 +151,17 @@
     "dca-legal": {
       "estado": "ok",
       "detalle": "Edición del 2026-12-30: 13 publicaciones (0 decretos del Congreso).",
-      "fecha": "2026-12-30T23:33:57.814Z"
+      "fecha": "2026-12-31T20:19:55.964Z"
     },
     "congreso": {
       "estado": "bloqueado",
       "detalle": "El cortafuegos del Congreso (Incapsula) rechazó la descarga automática.",
-      "fecha": "2026-12-30T23:33:57.814Z"
+      "fecha": "2026-12-31T20:19:55.964Z"
     },
     "dca-noticias": {
       "estado": "ok",
-      "detalle": "16 noticias de los últimos 10 días citan decretos o acuerdos.",
-      "fecha": "2026-12-30T23:33:57.814Z"
+      "detalle": "14 noticias de los últimos 10 días citan decretos o acuerdos.",
+      "fecha": "2026-12-31T20:19:55.964Z"
     }
   }
 }
