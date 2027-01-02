@@ -1,4 +1,4 @@
-# Monitor de cambios en las leyes · 2027-01-01
+# Monitor de cambios en las leyes · 2027-01-02
 
 ## Fuentes revisadas
 
@@ -6,7 +6,7 @@
 |---|---|---|
 | Diario de Centro América · edición legal del día | ✅ ok | Edición del 2026-12-30: 13 publicaciones (0 decretos del Congreso). |
 | Congreso · decretos aprobados | ⛔ bloqueado | El cortafuegos del Congreso (Incapsula) rechazó la descarga automática. |
-| Diario de Centro América · noticias | ✅ ok | 8 noticias de los últimos 10 días citan decretos o acuerdos. |
+| Diario de Centro América · noticias | ✅ ok | 7 noticias de los últimos 10 días citan decretos o acuerdos. |
 
 ## Decretos del Congreso nuevos (0)
 
